@@ -1,0 +1,11 @@
+{
+  "name": "ganttgen",
+  "version": "1.0.0",
+  "description": "Text to Gantt chart SVG: dependency arrows, milestones, three themes, schedule validation. Zero dependencies.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=22.18" },
+  "license": "MIT"
+}
