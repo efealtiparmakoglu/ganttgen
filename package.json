@@ -4,7 +4,7 @@
   "description": "Text to Gantt chart SVG: dependency arrows, milestones, three themes, schedule validation. Zero dependencies.",
   "type": "module",
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test 'test/*.test.ts'"
   },
   "engines": { "node": ">=22.18" },
   "license": "MIT"
