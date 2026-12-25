@@ -93,15 +93,16 @@ export function parsePlan(text: string): Task[] {
     if (parts.length < 2) {
       throw new ParseError("expected: name | start | end [| after:… | !milestone]", index + 1);
     }
-    const [name, start, end, extra = ""] = parts;
+    const [name, start, end = "", ...flags] = parts;
+    const compact = end === "!milestone" || end === "milestone";
     if (!name) throw new ParseError("task needs a name", index + 1);
     if (seen.has(name)) throw new ParseError(`duplicate task "${name}"`, index + 1);
     if (!isValidDate(start)) throw new ParseError(`bad start date "${start}" (want YYYY-MM-DD)`, index + 1);
 
-    let endDate = end;
-    let milestone = false;
+    let endDate = compact ? start : end;
+    let milestone = compact;
     const dependencyNames: string[] = [];
-    for (const flag of splitFlags(extra)) {
+    for (const flag of splitFlags(flags.join("|"))) {
       if (flag === "!milestone" || flag === "milestone") {
         milestone = true;
         endDate = endDate || start;

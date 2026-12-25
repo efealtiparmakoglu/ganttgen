@@ -242,3 +242,17 @@ test("cli: help", () => {
   const { code } = render("", ["--help"]);
   assert.equal(code, 2);
 });
+
+test("compact and long milestone forms retain dependencies", () => {
+  const [design, launch, review] = parsePlan([
+    "Design | 2026-02-01 | 2026-02-05",
+    "Launch | 2026-02-06 | !milestone | after:Design",
+    "Review | 2026-02-07 | | milestone | after:Launch",
+  ].join("\n"));
+  assert.equal(design.milestone, false);
+  assert.equal(launch.end, launch.start);
+  assert.equal(launch.milestone, true);
+  assert.deepEqual(launch.dependencies, ["Design"]);
+  assert.deepEqual(review.dependencies, ["Launch"]);
+  assert.throws(() => parsePlan("Ship | 2026-02-06 | !milestone | after:Missing"), /unknown task/);
+});
